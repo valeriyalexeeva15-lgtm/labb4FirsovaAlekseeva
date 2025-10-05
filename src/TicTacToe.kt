@@ -1,0 +1,69 @@
+import kotlin.random.Random
+
+// Функция для отображения поля
+fun printBoard(board: Array<Array<Char>>) {
+
+    println(" 0 1 2")
+    for (i in board.indices) {
+        print("$i") // Нумерация строк
+        println(board[i].joinToString( "|") { if (it == ' ') "_" else it.toString()})
+    }
+    println()
+}
+
+fun main() {
+    val board = Array(3) { Array(3) { ' ' } }
+    var currentPlayer = 'X'
+    println("Крестики-нолики: Ты (Х) против Компьютера (0)")
+    printBoard(board)
+    println("Твой ход! Введите строку и столбец (0, 1 или 2):")
+    val row = readln().toInt()
+    val col = readln().toInt()
+    if (row !in 0..2 || col !in 0..2) {
+        println("Неверные координаты. Должны быть 0, 1 или 2.")
+        return
+    }
+    if (board[row][col] != ' ') {
+        println("Ячейка уже занята. Попробуй снова.")
+        return
+    }
+    if (board [row][col] != ' ') {
+        println("Ячейка уже занята. Попробуй снова.")
+        return
+    }
+    board [row][col] = currentPlayer
+    printBoard (board)
+
+
+}
+fun checkWin (board: Array<Array<Char>>, player: Char): Boolean {
+    for (i in 0..2) {
+        if (board[i][0] == player && board[i][1] == player && board[i][2] == player) {
+            return true
+        }
+        if (board[0][i] == player && board[1][i] == player && board[2][i] == player) {
+            return true
+        }
+
+        if (board[0][0] == player && board[1][1] == player && board[2][2] == player) {
+            return true
+        }
+        if (board[0][2] == player && board[1][1] == player && board[2][0] == player) {
+            return true
+        }
+
+    }
+    return false
+}
+
+fun getComputerMove (board: Array<Array<Char>>): Pair<Int, Int> {
+    val emptyCells = mutableListOf <Pair<Int, Int>>()
+    for (i in 0..2) {
+        for (j in 0..2) {
+            if (board[i][j] == ' ') {
+                emptyCells.add(Pair(i, j))
+            }
+        }
+    }
+    return emptyCells [Random.nextInt(emptyCells.size)]
+}
